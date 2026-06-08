@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  title: Multihost Cloud API
+  version: 1.0.0
+  description: Provider-neutral contract (dev server in server/)
+
+paths:
+  /v1/auth/signin:
+    post:
+      summary: Sign in
+      operationId: signIn
+      responses:
+        "200":
+          description: Session created
+
+  /v1/auth/signout:
+    post:
+      summary: Sign out
+      operationId: signOut
+      responses:
+        "204":
+          description: Signed out
+
+  /v1/auth/session:
+    get:
+      summary: Current session
+      operationId: getSession
+      responses:
+        "200":
+          description: OK
+
+  /v1/projects/promote:
+    post:
+      summary: Model A promote — upload LOCAL project snapshot
+      operationId: promoteProject
+      responses:
+        "201":
+          description: Promoted
+
+  /v1/projects/{projectId}/items:
+    get:
+      summary: List items
+      operationId: listItems
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Create item
+      operationId: createItem
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Created
+
+  /v1/projects/{projectId}/items/{itemId}:
+    patch:
+      summary: Update item
+      operationId: patchItem
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+    delete:
+      summary: Delete item
+      operationId: deleteItem
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: No Content
+
+  /v1/projects/{projectId}/events:
+    get:
+      summary: SSE realtime event stream
+      operationId: projectEvents
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: access_token
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: text/event-stream
+
+components:
+  schemas:
+    ProjectRealtimeEvent:
+      type: object
+      required: [type, entityId, patch]
+      properties:
+        type:
+          type: string
+        entityId:
+          type: string
+        patch:
+          type: object
+          additionalProperties: true

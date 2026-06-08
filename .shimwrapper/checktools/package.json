@@ -1,0 +1,19 @@
+{
+  "name": "shimwrapper-checktools",
+  "description": "Project-local check tools for shimwrappercheck (lint, format, typecheck, test, build). Install with: npm install",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@stryker-mutator/core": "^9.6.1",
+    "dependency-cruiser": "^17.4.3",
+    "eslint": "^9",
+    "eslint-plugin-complexity": "^1.0.2",
+    "license-checker": "^25.0.1",
+    "prettier": "^3",
+    "semgrep": "^0.0.1",
+    "snyk": "^1.1305.1",
+    "typescript": "^5",
+    "vite": "^6",
+    "vitest": "^2"
+  }
+}
